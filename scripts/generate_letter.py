@@ -35,7 +35,6 @@ VERIFIED_QUOTES = [
     ("작은 물방울이 모여 큰 바다를 이룬다.", "— 한국 속담"),
     ("행복은 습관이다. 그것을 몸에 지니라.", "— 엘버트 허버드"),
     ("어제를 후회하지 말고, 내일을 걱정하지 말며, 오늘을 충실히 살아라.", "— 데일 카네기"),
-    ("겨울이 오면 봄이 멀지 않으리.", "— 퍼시 비시 셸리"),
     ("가장 어두운 밤이 지나야 가장 밝은 새벽이 온다.", "— 토마스 풀러"),
     ("남과 비교하지 말고 어제의 나와 비교하라.", "— 조던 피터슨"),
     ("마음이 고요하면 세상도 고요하다.", "— 채근담"),
@@ -111,7 +110,6 @@ VERIFIED_QUOTES = [
     ("오늘의 나는 어제의 선택이 만든 결과다.", "— 격언"),
     ("멈추지 않는 한 얼마나 천천히 가는지는 중요하지 않다.", "— 공자"),
     ("늘 배우는 자세를 잃지 않는 사람이 가장 젊다.", "— 헨리 포드"),
-    ("마음이 따뜻한 사람은 어디를 가든 봄을 몰고 다닌다.", "— 격언"),
     ("좋은 습관은 인생의 가장 든든한 자산이다.", "— 격언"),
     ("말을 아끼는 곳에 평화가 깃든다.", "— 격언"),
     ("깊은 강물은 소리 없이 흐른다.", "— 라틴어 속담"),
@@ -140,10 +138,10 @@ VERIFIED_ENGLISH = [
     },
     {
         "situation": "오늘의 마음 · 나만의 속도",
-        "eng": "I move at my own steady pace today.",
-        "pron": "[아이 무브 앳 마이 오운 스테디 페이스 투데이]",
-        "meaning": "오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.",
-        "dialogue": "A: A lot on your plate this morning? (오늘 아침 할 일이 많으신가요?)\nB: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.)"
+        "eng": "I take things at my own pace.",
+        "pron": "[아이 테이크 띵즈 앳 마이 오운 페이스]",
+        "meaning": "저는 제 속도로 해요.",
+        "dialogue": "A: You seem calm even with a lot to do. (할 일이 많은데도 차분해 보여요.)\nB: I take things at my own pace. (저는 제 속도로 해요.)"
     },
     {
         "situation": "오늘의 마음 · 따뜻한 응원",
@@ -175,10 +173,10 @@ VERIFIED_ENGLISH = [
     },
     {
         "situation": "오늘의 마음 · 단단한 믿음",
-        "eng": "Everything will fall into place in time.",
-        "pron": "[에브리씽 윌 폴 인투 플레이스 인 타임]",
-        "meaning": "때가 되면 모든 일이 제자리를 찾을 거예요.",
-        "dialogue": "A: I'm a bit worried about how things will turn out. (일이 어떻게 풀릴지 조금 걱정돼요.)\nB: Don't worry too much. Everything will fall into place in time. (너무 걱정하지 마세요. 때가 되면 모든 일이 제자리를 찾을 거예요.)"
+        "eng": "Things will work out in time.",
+        "pron": "[띵즈 윌 워크 아웃 인 타임]",
+        "meaning": "때가 되면 일이 잘 풀릴 거예요.",
+        "dialogue": "A: I'm a bit worried about how things will turn out. (일이 어떻게 풀릴지 조금 걱정돼요.)\nB: Don't worry too much. Things will work out in time. (너무 걱정하지 마세요. 때가 되면 일이 잘 풀릴 거예요.)"
     },
     {
         "situation": "오늘의 마음 · 맑은 숨결",
@@ -238,6 +236,38 @@ NON_STANDARD_WORDS = {
     "가만함으로": "고요함으로",
 }
 
+# 2026-12-15 사용자 지시: 계절 이야기는 제목·본문·명언 어디에도 넣지 않는다.
+SEASON_WORDS = ("봄", "여름", "가을", "겨울")
+BANNED_PHRASES = (
+    "깊게 숨을 쉬다", "고요한 공기", "서두르지 않고 천천히",
+    "마음에 온기를 품다", "차분히 내려놓다",
+)
+# 사용자가 어색하다고 지적해 교체한 영어 표현은 다시 고르지 않는다.
+REJECTED_ENGLISH = ("I move at my own steady pace today.",)
+
+
+def has_season_story(text: str) -> bool:
+    return any(word in (text or "") for word in SEASON_WORDS)
+
+
+def is_valid_letter(entry: dict, recent_letters: list) -> bool:
+    body = entry.get("body", "")
+    if not (90 <= len(body) <= 120) or "\n" in body:
+        return False
+    checked = " ".join(
+        entry.get(key, "") for key in ("title", "body", "closing", "quote")
+    )
+    if has_season_story(checked):
+        return False
+    if any(phrase in checked for phrase in BANNED_PHRASES):
+        return False
+    recent_titles = {
+        item.get("title", "").strip() for item in recent_letters[:14]
+    }
+    if entry.get("title", "").strip() in recent_titles:
+        return False
+    return True
+
 
 def sanitize_korean_text(text: str) -> str:
     if not text:
@@ -250,7 +280,7 @@ def sanitize_korean_text(text: str) -> str:
 def pick_verified_quote(date_str: str, existing_letters: list) -> tuple[str, str]:
     used_quotes = {item.get("quote", "").strip() for item in existing_letters if item.get("date") != date_str}
     for q, author in VERIFIED_QUOTES:
-        if q not in used_quotes:
+        if q not in used_quotes and not has_season_story(q):
             return q, author
     day_index = int(date_str.replace("-", "")) % len(VERIFIED_QUOTES)
     return VERIFIED_QUOTES[day_index]
@@ -259,7 +289,7 @@ def pick_verified_quote(date_str: str, existing_letters: list) -> tuple[str, str
 def pick_verified_english(date_str: str, existing_letters: list) -> dict:
     used_engs = {item.get("eng", "").strip() for item in existing_letters if item.get("date") != date_str}
     for item in VERIFIED_ENGLISH:
-        if item["eng"] not in used_engs:
+        if item["eng"] not in used_engs and item["eng"] not in REJECTED_ENGLISH:
             return item
     day_index = int(date_str.replace("-", "")) % len(VERIFIED_ENGLISH)
     return VERIFIED_ENGLISH[day_index]
@@ -292,7 +322,7 @@ def get_current_weather() -> str:
         return f"{city} 현재 아침 날씨: {desc}, 기온 {temp}°C{rain_note}"
     except Exception as e:
         print(f"Weather fetch failed: {e}")
-        return "실시간 날씨 정보 없음 (현재 계절과 날짜에 맞춰 자연스럽게 작성)"
+        return "실시간 날씨 정보 없음"
 
 
 def load_letters():
@@ -358,7 +388,7 @@ def call_gemini_model(model_name: str, api_key: str, prompt: str) -> dict:
 # 2. 본문 글감 회전: 날씨가 본문의 주인공이 되지 않도록 날짜마다 출발 각도를 바꾼다
 LETTER_THEMES = [
     "오늘의 명언에서 출발하세요. 명언이 던지는 질문이나 장면을 오늘의 일상 속에서 풀어 쓰세요. 날씨 얘기로 시작하지 마세요.",
-    "계절의 구체적인 한 장면에서 출발하세요. 정원의 식물, 길가의 나무, 창가의 빛, 새벽 소리처럼 눈에 보이고 손에 잡히는 장면 하나를 골라 쓰세요. 날씨를 주제로 삼지 마세요.",
+    "눈앞의 구체적인 한 장면에서 출발하세요. 정원의 식물, 길가의 나무, 창가의 빛, 새벽 소리처럼 눈에 보이고 손에 잡히는 장면 하나를 골라 쓰세요. 계절 이야기는 빼고, 날씨를 주제로 삼지 마세요.",
     "일상의 작은 순간에서 출발하세요. 차 한 잔, 아침 식사, 손으로 하는 일, 산책길에서 마주친 것 같은 구체적인 생활 장면을 쓰세요.",
     "사람에게서 출발하세요. 곁에 있는 사람, 그리운 사람, 오늘 만날 사람에게 건네는 말처럼, 누군가를 떠올리며 쓰세요.",
     "오늘 할 작은 일 하나에서 출발하세요. 그 일을 정하고, 그 일을 대하는 마음을 쓰세요. 거창한 다짐이 아니라 손에 잡히는 일 하나면 됩니다.",
@@ -366,14 +396,14 @@ LETTER_THEMES = [
 ]
 
 FALLBACK_LETTERS = [
-    ("겨울 아침, 작은 일 하나부터",
-     "오늘 할 일 중에서 가장 작은 것 하나를 먼저 골라봅니다. 그 하나만 정성껏 매듭지으면 하루는 이미 잘 시작한 겁니다. 크지 않아도 괜찮습니다.",
+    ("먼저 하나만 골라요",
+     "오늘 할 일 중에서 가장 작은 것 하나를 먼저 골라 보세요. 그 하나만 정성껏 마치면 하루는 이미 잘 시작한 거예요. 크지 않아도 괜찮으니, 손에 잡히는 일부터 시작해 보세요.",
      "작은 일 하나가 하루를 단단하게 만듭니다."),
-    ("겨울 아침, 차 한 잔의 여유",
-     "따뜻한 차 한 잔을 앞에 두고 오늘 하루를 가만히 그려봅니다. 서두를 일은 뒤로 미루고, 지금 이 한 모금의 온기부터 챙기세요.",
+    ("차 한 잔 앞에서",
+     "따뜻한 차 한 잔을 앞에 두고 오늘 하루를 가만히 그려 보세요. 서두를 일은 잠시 뒤로 미루고, 지금 이 한 모금의 온기부터 챙기면 마음이 한결 부드러워지고 하루가 가벼워져요.",
      "오늘도 따뜻한 하루 보내세요."),
-    ("겨울 아침, 곁에 있는 사람에게",
-     "오늘 만날 사람 한 명을 떠올려봅니다. 짧은 인사 한 마디, 따뜻한 말 한 줄이면 충분합니다. 그 한 줄이 하루를 부드럽게 만듭니다.",
+    ("곁에 있는 사람에게",
+     "오늘 만날 사람 한 명을 떠올려 보세요. 짧은 인사 한 마디와 따뜻한 말 한 줄이면 충분해요. 그 한 줄이 상대의 하루뿐 아니라 내 하루도 부드럽게 만들어 줘요.",
      "오늘 만나는 사람에게 따뜻한 말 한 줄 건네 보세요."),
 ]
 
@@ -405,8 +435,12 @@ def build_fallback_entry(date_str: str, weather_info: str, quote: str, quote_aut
     }
 
 
-def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: str, quote_author: str, eng_pack: dict) -> dict:
+def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: str, quote_author: str, eng_pack: dict, recent_letters: list = None) -> dict:
     theme = pick_theme(date_str)
+    recent_titles = ", ".join(
+        item.get("title", "") for item in (recent_letters or [])[:14]
+        if item.get("title")
+    )
     prompt = f"""
 오늘은 {date_str}입니다.
 실제 아침 날씨 정보: [{weather_info}] (이 정보는 아래 weather 칸에만 그대로 적습니다. 본문의 소재나 시작 문장으로 쓰지 마세요.)
@@ -422,7 +456,10 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: 
 4. 반복 금지: '깊게 숨을 쉬다', '고요한 공기', '서두르지 않고 천천히', '마음에 온기를 품다', '차분히 내려놓다' 같은 표현과, 날씨로 시작해 숨 쉬고 천천히 가자는 틀은 쓰지 마세요. 매일 다른 문장 구조와 다른 단어로 시작하세요.
 5. 이 편지는 새벽 5시 50분에 만들어집니다. 12월~3월에는 해가 뜨기 전이므로 햇살·햇빛 묘사는 쓰지 마세요.
 6. 다정함, 느긋함, 서늘함, 포근함 같은 자연스러운 한국어 표현은 잘 살리되, '가만함'처럼 사전에 없는 어색한 조어는 절대 쓰지 말고 품격 있는 표준 한국어만 사용하세요.
-7. 순수 JSON 객체 1개만 반환하세요.
+7. 계절 이야기는 빼세요. 제목·본문·맺음말에 봄·여름·가을·겨울 같은 계절 소재나 다음 계절을 기다리는 이야기를 넣지 마세요.
+8. 최근 제목과 같은 표현을 반복하지 마세요. 최근 제목: {recent_titles}
+9. 요즘 실제 생활에 맞지 않는 전제(예: 종이편지가 쌓여 답장을 기다리는 상황)는 쓰지 마세요.
+10. 순수 JSON 객체 1개만 반환하세요.
 
 키 형식:
 {{
@@ -456,7 +493,7 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: 
 
     numeric_id = int(date_str.replace("-", ""))
 
-    return {
+    entry = {
         "id": numeric_id,
         "date": date_str,
         "weather": weather_info,
@@ -471,6 +508,10 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: 
         "meaning": eng_pack["meaning"],
         "dialogue": eng_pack["dialogue"],
     }
+    if not is_valid_letter(entry, recent_letters or []):
+        print("Generated letter failed validation. Using fallback entry.")
+        return fallback
+    return entry
 
 
 def send_telegram_notification(entry: dict):
@@ -532,7 +573,7 @@ def main():
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if api_key:
-        new_entry = generate_with_gemini(api_key, date_str, weather_info, quote, quote_author, eng_pack)
+        new_entry = generate_with_gemini(api_key, date_str, weather_info, quote, quote_author, eng_pack, [item for item in letters if item.get("date") != date_str])
     else:
         print("GEMINI_API_KEY not found. Using fallback entry.")
         new_entry = build_fallback_entry(date_str, weather_info, quote, quote_author, eng_pack)
