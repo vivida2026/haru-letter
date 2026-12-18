@@ -152,6 +152,26 @@
       z-index: 2000; max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    /* --- design refresh 2026-12-19 --- */
+    body { background: linear-gradient(180deg, #f3ecdd 0%, #faf7f0 220px, #faf7f0 100%); }
+    .brand-title { font-size: calc(26px * var(--font-scale)); }
+    .brand-eyebrow { color: var(--gold); letter-spacing: 0.14em; }
+    .card { border: none; border-top: 6px solid var(--sage); border-radius: 26px; padding: 26px 22px; box-shadow: 0 16px 36px rgba(45,73,56,0.12); position: relative; overflow: hidden; }
+    .card::after { content: "✿"; position: absolute; right: 14px; top: 8px; font-size: 34px; color: rgba(182,138,68,0.22); pointer-events: none; }
+    .letter-title { font-size: calc(24px * var(--font-scale)); line-height: 1.35; }
+    .badge-sage { background: var(--sage); color: #fff; }
+    .letter-closing { border-top: 2px dashed #d8c9a3; color: #8a5a12; }
+    .quote-card { background: linear-gradient(135deg, #fdf6e3, #f7ecd2); border: none; border-left: 6px solid var(--gold); border-radius: 20px; padding: 20px; }
+    .quote-text { font-size: calc(17px * var(--font-scale)); }
+    .english-card { background: linear-gradient(135deg, #f2edf8, #e9e1f5); border: none; border-radius: 26px; padding: 22px; box-shadow: 0 16px 36px rgba(109,90,158,0.14); }
+    .english-tag { background: #6d5a9e; color: #fff; }
+    .english-sentence { font-size: calc(21px * var(--font-scale)); color: #3d2f63; }
+    .english-pron { color: #6d5a9e; }
+    .audio-btn.normal { background: #6d5a9e; }
+    .audio-btn.slow { background: #fff; color: #6d5a9e; border: 1.5px solid #c9bce4; }
+    .dialogue-box { border: none; border-radius: 16px; background: rgba(255,255,255,0.85); }
+    .chip-btn, .date-nav-btn { border: none; box-shadow: 0 4px 12px rgba(28,39,54,0.08); font-weight: 700; }
   </style>
 </head>
 <body>
