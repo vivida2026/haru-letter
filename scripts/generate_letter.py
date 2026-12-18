@@ -130,18 +130,18 @@ VERIFIED_QUOTES = [
 # 2. 검증된 원어민 일상 영어 + 한글 발음 + 자연스러운 뜻 + 대화문 세트
 VERIFIED_ENGLISH = [
     {
-        "situation": "오늘의 마음 · 차분한 시작",
-        "eng": "Take today one gentle step at a time.",
-        "pron": "[테이크 투데이 원 젠틀 스텝 앳 어 타임]",
-        "meaning": "오늘 하루를 한 걸음씩 다정하게 걸어가 보세요.",
-        "dialogue": "A: How is your morning going? (오늘 아침은 어떠세요?)\nB: Take today one gentle step at a time. (오늘 하루를 한 걸음씩 다정하게 걸어가 보세요.)"
+        "situation": "오늘의 마음 · 기대",
+        "eng": "I'm looking forward to it.",
+        "pron": "[아임 루킹 포워드 투 잇]",
+        "meaning": "기대하고 있어요.",
+        "dialogue": "A: We're having lunch together tomorrow. (내일 같이 점심 먹기로 했어요.)\nB: I'm looking forward to it. (기대하고 있어요.)"
     },
     {
-        "situation": "오늘의 마음 · 나만의 속도",
-        "eng": "I take things at my own pace.",
-        "pron": "[아이 테이크 띵즈 앳 마이 오운 페이스]",
-        "meaning": "저는 제 속도로 해요.",
-        "dialogue": "A: You seem calm even with a lot to do. (할 일이 많은데도 차분해 보여요.)\nB: I take things at my own pace. (저는 제 속도로 해요.)"
+        "situation": "오늘의 마음 · 고마움",
+        "eng": "Thanks for thinking of me.",
+        "pron": "[땡스 포 띵킹 오브 미]",
+        "meaning": "저를 생각해 줘서 고마워요.",
+        "dialogue": "A: I saved you a seat. (자리 맡아뒀어요.)\nB: Thanks for thinking of me. (저를 생각해 줘서 고마워요.)"
     },
     {
         "situation": "오늘의 마음 · 따뜻한 응원",
@@ -158,11 +158,11 @@ VERIFIED_ENGLISH = [
         "dialogue": "A: This cup of warm tea feels so nice. (이 따뜻한 차 한 잔이 참 좋네요.)\nB: Little moments make the day worthwhile. (작은 순간들이 모여 하루를 가치 있게 만듭니다.)"
     },
     {
-        "situation": "오늘의 마음 · 마음의 여유",
-        "eng": "Give yourself permission to slow down today.",
-        "pron": "[기브 유어셀프 퍼미션 투 슬로우 다운 투데이]",
-        "meaning": "오늘은 스스로에게 조금 천천히 가도 된다고 허락해 주세요.",
-        "dialogue": "A: I feel like I'm always rushing lately. (요즘 늘 쫓기듯 바쁜 기분이에요.)\nB: Give yourself permission to slow down today. (오늘은 스스로에게 조금 천천히 가도 된다고 허락해 주세요.)"
+        "situation": "오늘의 마음 · 응원",
+        "eng": "You've got this.",
+        "pron": "[유브 갓 디스]",
+        "meaning": "할 수 있어요, 힘내요.",
+        "dialogue": "A: I'm a little nervous about today. (오늘 조금 긴장돼요.)\nB: You've got this. (할 수 있어요, 힘내요.)"
     },
     {
         "situation": "오늘의 마음 · 다정한 인사",
