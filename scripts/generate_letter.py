@@ -27,8 +27,8 @@ WEATHER_CODE_MAP = {
 
 # 1. 검증된 명언·격언 100선 (오역/출처 왜곡 원천 차단)
 VERIFIED_QUOTES = [
-    ("인생이란 폭풍우가 지나가기를 기다리는 것이 아니라, 빗속에서 춤추는 법을 배우는 것이다.", "— 비비안 그린"),
-    ("천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.", "— 중국 옛 격언"),
+    ("배움은 나이를 가리지 않는다.", "— 격언"),
+    ("좋은 말 한마디가 하루를 밝힌다.", "— 격언"),
     ("비가 온 뒤에야 땅이 더욱 단단하게 굳는다.", "— 한국 속담"),
     ("뿌리가 깊은 나무는 바람에 흔들리지 않고, 샘이 깊은 물은 가뭄에 마르지 않는다.", "— 용비어천가"),
     ("오늘 걷지 않으면 내일은 뛰어야 한다.", "— 카를레스 푸욜"),
@@ -108,7 +108,7 @@ VERIFIED_QUOTES = [
     ("작은 친절 하나가 누군가의 하루를 바꾼다.", "— 격언"),
     ("감사하는 마음은 모든 미덕의 어머니다.", "— 키케로"),
     ("오늘의 나는 어제의 선택이 만든 결과다.", "— 격언"),
-    ("멈추지 않는 한 얼마나 천천히 가는지는 중요하지 않다.", "— 공자"),
+    ("웃음은 마음의 창을 여는 열쇠다.", "— 격언"),
     ("늘 배우는 자세를 잃지 않는 사람이 가장 젊다.", "— 헨리 포드"),
     ("좋은 습관은 인생의 가장 든든한 자산이다.", "— 격언"),
     ("말을 아끼는 곳에 평화가 깃든다.", "— 격언"),
@@ -116,11 +116,11 @@ VERIFIED_QUOTES = [
     ("햇빛을 보려면 그림자를 견뎌야 한다.", "— 격언"),
     ("지금 이 순간이 내 인생에서 가장 젊은 날이다.", "— 격언"),
     ("진심은 언제나 통한다.", "— 한국 격언"),
-    ("서두르지 않되 쉬지 마라.", "— 괴테"),
+    ("감사하는 마음에 복이 깃든다.", "— 격언"),
     ("어려움 속에서 기회가 태어난다.", "— 알베르트 아인슈타인"),
     ("상상력은 지식보다 중요하다.", "— 알베르트 아인슈타인"),
     ("단순함은 궁극의 정교함이다.", "— 레오나르도 다 빈치"),
-    ("자연은 서두르는 법이 없지만 모든 것을 이루어낸다.", "— 노자"),
+    ("함께 나누는 기쁨은 두 배가 된다.", "— 격언"),
     ("가장 현명한 사람은 자신이 무엇을 모르는지 아는 사람이다.", "— 소크라테스"),
     ("행복의 문 하나가 닫히면 다른 문이 열린다.", "— 헬렌 켈러"),
     ("혼자 걷는 것보다 함께 걷는 길이 더 따뜻하다.", "— 격언"),
@@ -179,11 +179,11 @@ VERIFIED_ENGLISH = [
         "dialogue": "A: I'm a bit worried about how things will turn out. (일이 어떻게 풀릴지 조금 걱정돼요.)\nB: Don't worry too much. Things will work out in time. (너무 걱정하지 마세요. 때가 되면 일이 잘 풀릴 거예요.)"
     },
     {
-        "situation": "오늘의 마음 · 맑은 숨결",
-        "eng": "Take a deep breath and welcome the new day.",
-        "pron": "[테이크 어 딥 브레스 앤 웰컴 더 뉴 데이]",
-        "meaning": "깊게 숨을 들이마시고 새로운 하루를 맞이해 보세요.",
-        "dialogue": "A: The morning air feels so crisp and fresh. (아침 공기가 참 상쾌하고 맑네요.)\nB: Take a deep breath and welcome the new day. (깊게 숨을 들이마시고 새로운 하루를 맞이해 보세요.)"
+        "situation": "오늘의 마음 · 반가운 소식",
+        "eng": "I'm glad to hear that.",
+        "pron": "[아임 글래드 투 히어 댓]",
+        "meaning": "그 말을 들으니 기쁘네요.",
+        "dialogue": "A: My daughter passed her exam. (딸이 시험에 합격했어요.)\nB: I'm glad to hear that. (그 말을 들으니 기쁘네요.)"
     },
     {
         "situation": "오늘의 마음 · 변함없는 안부",
@@ -214,11 +214,11 @@ VERIFIED_ENGLISH = [
         "dialogue": "A: Yesterday was a bit tiring for me. (어제는 저에게 조금 피곤한 하루였어요.)\nB: Let yesterday go. Today is a fresh page waiting to be written. (어제는 흘려보내세요. 오늘은 쓰이기를 기다리는 깨끗한 새 페이지입니다.)"
     },
     {
-        "situation": "오늘의 마음 · 평안한 하루",
-        "eng": "May your heart feel light and calm today.",
-        "pron": "[메이 유어 하트 필 라이트 앤 캄 투데이]",
-        "meaning": "오늘 당신의 마음이 가볍고 평온하기를 바랍니다.",
-        "dialogue": "A: Thank you for thinking of me this morning. (오늘 아침에 저를 생각해 주셔서 고마워요.)\nB: Always. May your heart feel light and calm today. (언제나요. 오늘 당신의 마음이 가볍고 평온하기를 바랍니다.)"
+        "situation": "오늘의 마음 · 응원하는 마음",
+        "eng": "I'm rooting for you.",
+        "pron": "[아임 루팅 포 유]",
+        "meaning": "응원하고 있어요.",
+        "dialogue": "A: I have an important presentation today. (오늘 중요한 발표가 있어요.)\nB: Good luck. I'm rooting for you. (행운을 빌어요. 응원하고 있어요.)"
     },
     {
         "situation": "오늘의 마음 · 꾸준한 걸음",
@@ -226,6 +226,90 @@ VERIFIED_ENGLISH = [
         "pron": "[스몰 스텝스 에브리 데이 리드 투 빅 체인지스]",
         "meaning": "매일 내딛는 작은 걸음이 큰 변화로 이어집니다.",
         "dialogue": "A: Does reading a little every day really help? (매일 조금씩 읽는 게 정말 도움이 될까요?)\nB: Of course. Small steps every day lead to big changes. (물론이죠. 매일 내딛는 작은 걸음이 큰 변화로 이어집니다.)"
+    },
+    {
+        "situation": "일상 표현 · 좋은 계획",
+        "eng": "That sounds like a plan.",
+        "pron": "[댓 사운즈 라이크 어 플랜]",
+        "meaning": "좋은 계획이네요.",
+        "dialogue": "A: Let\'s meet for lunch on Saturday. (토요일에 점심 먹으면서 만나요.)\nB: That sounds like a plan. (좋은 계획이네요.)"
+    },
+    {
+        "situation": "일상 표현 · 함께하기",
+        "eng": "Count me in.",
+        "pron": "[카운트 미 인]",
+        "meaning": "저도 함께할게요.",
+        "dialogue": "A: We\'re going for a walk after dinner. (저녁 먹고 산책 갈 거예요.)\nB: Count me in. (저도 함께할게요.)"
+    },
+    {
+        "situation": "일상 표현 · 마음 전하기",
+        "eng": "You made my day.",
+        "pron": "[유 메이드 마이 데이]",
+        "meaning": "덕분에 오늘 하루가 행복해요.",
+        "dialogue": "A: I brought your favorite bread. (좋아하시는 빵을 사 왔어요.)\nB: Thank you. You made my day. (고마워요. 덕분에 오늘 하루가 행복해요.)"
+    },
+    {
+        "situation": "일상 표현 · 도움 제안",
+        "eng": "Let me know if you need anything.",
+        "pron": "[렛 미 노우 이프 유 니드 에니씽]",
+        "meaning": "필요한 게 있으면 알려주세요.",
+        "dialogue": "A: Thanks for helping me move the boxes. (상자 옮기는 걸 도와줘서 고마워요.)\nB: Anytime. Let me know if you need anything. (언제든요. 필요한 게 있으면 알려주세요.)"
+    },
+    {
+        "situation": "일상 표현 · 오랜만에 만나기",
+        "eng": "Let\'s catch up soon.",
+        "pron": "[렛츠 캐치 업 순]",
+        "meaning": "조만간 만나서 이야기 나눠요.",
+        "dialogue": "A: It\'s been ages since we last met. (마지막으로 만난 지 오래됐네요.)\nB: I know. Let\'s catch up soon. (그러게요. 조만간 만나서 이야기 나눠요.)"
+    },
+    {
+        "situation": "일상 표현 · 고마움",
+        "eng": "I really appreciate it.",
+        "pron": "[아이 리얼리 어프리시에이트 잇]",
+        "meaning": "정말 고마워요.",
+        "dialogue": "A: I watered your plants while you were away. (안 계신 동안 식물에 물을 줬어요.)\nB: I really appreciate it. (정말 고마워요.)"
+    },
+    {
+        "situation": "일상 표현 · 축하",
+        "eng": "Congratulations, you did it!",
+        "pron": "[컨그래출레이션즈, 유 디드 잇]",
+        "meaning": "축하해요, 해냈네요!",
+        "dialogue": "A: I finally finished the course. (드디어 과정을 마쳤어요.)\nB: Congratulations, you did it! (축하해요, 해냈네요!)"
+    },
+    {
+        "situation": "일상 표현 · 괜찮아요",
+        "eng": "No worries at all.",
+        "pron": "[노 워리즈 앳 올]",
+        "meaning": "전혀 걱정하지 마세요.",
+        "dialogue": "A: Sorry I\'m a few minutes late. (몇 분 늦어서 미안해요.)\nB: No worries at all. (전혀 걱정하지 마세요.)"
+    },
+    {
+        "situation": "일상 표현 · 오늘은 제가 살게요",
+        "eng": "It\'s on me today.",
+        "pron": "[잇츠 온 미 투데이]",
+        "meaning": "오늘은 제가 살게요.",
+        "dialogue": "A: Let me pay for the coffee. (커피값은 제가 낼게요.)\nB: It\'s on me today. (오늘은 제가 살게요.)"
+    },
+    {
+        "situation": "일상 표현 · 해내요",
+        "eng": "Let\'s make it happen.",
+        "pron": "[렛츠 메이크 잇 해픈]",
+        "meaning": "우리 해내 봐요.",
+        "dialogue": "A: We have one week to finish this. (이걸 마칠 시간이 일주일 있어요.)\nB: Let\'s make it happen. (우리 해내 봐요.)"
+    },
+    {
+        "situation": "일상 표현 · 마음이 닿아요",
+        "eng": "That means a lot to me.",
+        "pron": "[댓 민즈 어 랏 투 미]",
+        "meaning": "그 말이 저에게 큰 힘이 돼요.",
+        "dialogue": "A: Your cooking always makes me happy. (당신 음식은 늘 저를 행복하게 해요.)\nB: That means a lot to me. (그 말이 저에게 큰 힘이 돼요.)"
+    },
+    {
+        "situation": "일상 표현 · 동의해요",
+        "eng": "Sounds good to me.",
+        "pron": "[사운즈 굿 투 미]",
+        "meaning": "저는 좋아요.",
+        "dialogue": "A: How about meeting at the park at three? (세 시에 공원에서 만나는 건 어때요?)\nB: Sounds good to me. (저는 좋아요.)"
     },
 ]
 
@@ -244,6 +328,8 @@ BANNED_PHRASES = (
 )
 # 사용자가 어색하다고 지적해 교체한 영어 표현은 다시 고르지 않는다.
 REJECTED_ENGLISH = ("I move at my own steady pace today.",)
+# 2026-12-19 사용자 지적: 영어·명언이 매번 천천히 가자는 주제로 비슷하다.
+SLOW_THEME_WORDS = ("천천히", "서두르지", "own pace", "one step at a time", "deep breath", "slow down")
 
 
 def has_season_story(text: str) -> bool:
@@ -260,6 +346,11 @@ def is_valid_letter(entry: dict, recent_letters: list) -> bool:
     if has_season_story(checked):
         return False
     if any(phrase in checked for phrase in BANNED_PHRASES):
+        return False
+    english_checked = " ".join(
+        entry.get(key, "") for key in ("eng", "meaning", "dialogue")
+    )
+    if any(word in checked or word in english_checked for word in SLOW_THEME_WORDS):
         return False
     recent_titles = {
         item.get("title", "").strip() for item in recent_letters[:14]
