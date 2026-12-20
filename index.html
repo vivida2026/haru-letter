@@ -184,6 +184,7 @@
       <div class="top-actions">
         <button class="chip-btn" type="button" onclick="openSavedSheet()">★ 보관함</button>
         <button class="chip-btn" id="fontSizeBtn" type="button" onclick="cycleFontSize()">가+ 글자크기</button>
+        <button class="chip-btn" id="musicBtn" type="button" onclick="toggleMusic()">♪ 음악 켜기</button>
         <button class="chip-btn" type="button" onclick="shareLetter()">공유하기</button>
       </div>
     </header>
@@ -490,6 +491,10 @@ B: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음
     loadPreferences();
     loadLettersData();
   </script>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<script>
+function toggleMusic(){var a=document.getElementById("bgm");var b=document.getElementById("musicBtn");if(a.paused){a.volume=0.5;a.play();b.textContent="♪ 음악 끄기";}else{a.pause();b.textContent="♪ 음악 켜기";}}
+</script>
 </body>
 </html>
  
