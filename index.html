@@ -491,9 +491,10 @@ B: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음
     loadPreferences();
     loadLettersData();
   </script>
-<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<audio id="bgm" loop preload="none"></audio>
 <script>
 var musicOff=false;
+(function(){var d=new Date();var start=new Date(d.getFullYear(),0,0);var day=Math.floor((d-start)/86400000);document.getElementById("bgm").src="bgm"+((day%7)+1)+".mp3";})();
 function toggleMusic(){var a=document.getElementById("bgm");var b=document.getElementById("musicBtn");if(a.paused){musicOff=false;a.volume=0.5;a.play();b.textContent="♪ 음악 끄기";}else{musicOff=true;a.pause();b.textContent="♪ 음악 켜기";}}
 document.addEventListener("pointerdown",function(){var a=document.getElementById("bgm");if(a.paused&&!musicOff){a.volume=0.5;a.play().then(function(){document.getElementById("musicBtn").textContent="♪ 음악 끄기";}).catch(function(){});}},{once:false});
 </script>
