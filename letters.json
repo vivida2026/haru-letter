@@ -1,5 +1,20 @@
 [
   {
+    "id": 20261224,
+    "date": "2026-12-24",
+    "weather": "경주 현재 아침 날씨: 맑음, 기온 1.2°C",
+    "title": "먼저 전하고 싶은 안부",
+    "body": "오늘 첫 전화를 걸 때 반가운 안부를 또렷이 건네기로 합니다. 쌀쌀한 새벽이지만 작은 친절 하나를 마음에 담아 둡니다. 내 곁의 사람을 향한 다정한 말 한마디가 온종일 따스한 빛이 되어 줄 테니까요.",
+    "closing": "당신의 온기 어린 인사가 누군가의 마음에 가닿기를 바랍니다.",
+    "quote": "좋은 말 한마디가 하루를 밝힌다.",
+    "quoteAuthor": "— 격언",
+    "situation": "오늘의 마음 · 다정한 인사",
+    "eng": "Hope something good finds you today.",
+    "pron": "[호프 썸씽 굿 파인즈 유 투데이]",
+    "meaning": "오늘 당신에게 좋은 일이 찾아오길 바라요.",
+    "dialogue": "A: Heading out to work now! (이제 일하러 나갑니다!)\nB: Have a great day! Hope something good finds you today. (좋은 하루 보내세요! 오늘 당신에게 좋은 일이 찾아오길 바라요.)"
+  },
+  {
     "id": 20261223,
     "date": "2026-12-23",
     "weather": "경주 현재 아침 날씨: 대체로 맑음, 기온 -0.5°C",
