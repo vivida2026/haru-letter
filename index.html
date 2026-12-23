@@ -172,7 +172,11 @@
     .audio-btn.slow { background: #fff; color: #6d5a9e; border: 1.5px solid #c9bce4; }
     .dialogue-box { border: none; border-radius: 16px; background: rgba(255,255,255,0.85); }
     .chip-btn, .date-nav-btn { border: none; box-shadow: 0 4px 12px rgba(28,39,54,0.08); font-weight: 700; }
-  </style>
+  
+/* christmas 2026 */
+body.christmas{background:linear-gradient(180deg,#7a1f2b 0%,#14532d 55%,#0f3d24 100%) !important;}
+body.christmas::before{content:"🎄 ✨ 🎁 ✨ 🎄";position:fixed;top:8px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:12px;z-index:5;pointer-events:none;}
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -498,7 +502,7 @@ var musicOff=false;
 function toggleMusic(){var a=document.getElementById("bgm");var b=document.getElementById("musicBtn");if(a.paused){musicOff=false;a.volume=0.5;a.play();b.textContent="♪ 음악 끄기";}else{musicOff=true;a.pause();b.textContent="♪ 음악 켜기";}}
 document.addEventListener("pointerdown",function(){var a=document.getElementById("bgm");if(a.paused&&!musicOff){a.volume=0.5;a.play().then(function(){document.getElementById("musicBtn").textContent="♪ 음악 끄기";}).catch(function(){});}},{once:false});
 </script>
-</body>
+<script>(function(){var d=new Date();if(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)){document.body.classList.add("christmas");}})();</script></body>
 </html>
  
  
