@@ -27,10 +27,11 @@ WEATHER_CODE_MAP = {
 
 # 1. 검증된 명언·격언 100선 (오역/출처 왜곡 원천 차단)
 VERIFIED_QUOTES = [
-    ("배움은 나이를 가리지 않는다.", "— 격언"),
-    ("좋은 말 한마디가 하루를 밝힌다.", "— 격언"),
-    ("비가 온 뒤에야 땅이 더욱 단단하게 굳는다.", "— 한국 속담"),
     ("뿌리가 깊은 나무는 바람에 흔들리지 않고, 샘이 깊은 물은 가뭄에 마르지 않는다.", "— 용비어천가"),
+    ("멀리 가려면 함께 가라.", "— 아프리카 속담"),
+    ("백지장도 맞들면 낫다.", "— 한국 속담"),
+    ("배움은 나이를 가리지 않는다.", "— 격언"),
+    ("비가 온 뒤에야 땅이 더욱 단단하게 굳는다.", "— 한국 속담"),
     ("오늘 걷지 않으면 내일은 뛰어야 한다.", "— 카를레스 푸욜"),
     ("작은 물방울이 모여 큰 바다를 이룬다.", "— 한국 속담"),
     ("행복은 습관이다. 그것을 몸에 지니라.", "— 엘버트 허버드"),
@@ -46,7 +47,6 @@ VERIFIED_QUOTES = [
     ("지혜는 듣는 데서 오고, 후회는 말하는 데서 온다.", "— 이탈리아 속담"),
     ("고통이 지나가고 나면 그 자리에 성숙이 남는다.", "— 괴테"),
     ("웃음은 두 사람 사이의 가장 가까운 거리다.", "— 빅토르 보르게"),
-    ("멀리 가려면 함께 가라.", "— 아프리카 속담"),
     ("모든 성취의 시작점은 갈망이다.", "— 나폴레온 힐"),
     ("실패는 성공의 어머니이다.", "— 토머스 에디슨"),
     ("나는 생각한다, 고로 존재한다.", "— 르네 데카르트"),
@@ -58,7 +58,6 @@ VERIFIED_QUOTES = [
     ("작은 일에 충실한 사람이 큰일에도 충실하다.", "— 루카 복음서"),
     ("가는 말이 고와야 오는 말이 곱다.", "— 한국 속담"),
     ("티끌 모아 태산이다.", "— 한국 속담"),
-    ("백지장도 맞들면 낫다.", "— 한국 속담"),
     ("천 리 길도 한 걸음부터 시작된다.", "— 노자"),
     ("산이 높을수록 골이 깊다.", "— 한국 속담"),
     ("인내는 쓰지만 그 열매는 달다.", "— 장 자크 루소"),
@@ -130,6 +129,41 @@ VERIFIED_QUOTES = [
 # 2. 검증된 원어민 일상 영어 + 한글 발음 + 자연스러운 뜻 + 대화문 세트
 VERIFIED_ENGLISH = [
     {
+        "situation": "일상 표현 · 약속 시간",
+        "eng": "I'll be there a little early.",
+        "pron": "[아일 비 데어 어 리틀 얼리]",
+        "meaning": "조금 일찍 갈게요.",
+        "dialogue": "A: See you at the cafe at noon? (낮 12시에 카페에서 만나요?)\nB: Yes, I'll be there a little early. (네, 조금 일찍 갈게요.)"
+    },
+    {
+        "situation": "일상 표현 · 오랜만에 만나기",
+        "eng": "Let\'s catch up soon.",
+        "pron": "[렛츠 캐치 업 순]",
+        "meaning": "조만간 만나서 이야기 나눠요.",
+        "dialogue": "A: It\'s been ages since we last met. (마지막으로 만난 지 오래됐네요.)\nB: I know. Let\'s catch up soon. (그러게요. 조만간 만나서 이야기 나눠요.)"
+    },
+    {
+        "situation": "일상 표현 · 도움 제안",
+        "eng": "Let me know if you need anything.",
+        "pron": "[렛 미 노우 이프 유 니드 에니씽]",
+        "meaning": "필요한 게 있으면 알려주세요.",
+        "dialogue": "A: Thanks for helping me move the boxes. (상자 옮기는 걸 도와줘서 고마워요.)\nB: Anytime. Let me know if you need anything. (언제든요. 필요한 게 있으면 알려주세요.)"
+    },
+    {
+        "situation": "일상 표현 · 괜찮아요",
+        "eng": "No worries at all.",
+        "pron": "[노 워리즈 앳 올]",
+        "meaning": "전혀 걱정하지 마세요.",
+        "dialogue": "A: Sorry I\'m a few minutes late. (몇 분 늦어서 미안해요.)\nB: No worries at all. (전혀 걱정하지 마세요.)"
+    },
+    {
+        "situation": "일상 표현 · 동의해요",
+        "eng": "Sounds good to me.",
+        "pron": "[사운즈 굿 투 미]",
+        "meaning": "저는 좋아요.",
+        "dialogue": "A: How about meeting at the park at three? (세 시에 공원에서 만나는 건 어때요?)\nB: Sounds good to me. (저는 좋아요.)"
+    },
+    {
         "situation": "오늘의 마음 · 기대",
         "eng": "I'm looking forward to it.",
         "pron": "[아임 루킹 포워드 투 잇]",
@@ -163,13 +197,6 @@ VERIFIED_ENGLISH = [
         "pron": "[유브 갓 디스]",
         "meaning": "할 수 있어요, 힘내요.",
         "dialogue": "A: I'm a little nervous about today. (오늘 조금 긴장돼요.)\nB: You've got this. (할 수 있어요, 힘내요.)"
-    },
-    {
-        "situation": "오늘의 마음 · 다정한 인사",
-        "eng": "Hope something good finds you today.",
-        "pron": "[호프 썸씽 굿 파인즈 유 투데이]",
-        "meaning": "오늘 당신에게 좋은 일이 찾아오길 바라요.",
-        "dialogue": "A: Heading out to work now! (이제 일하러 나갑니다!)\nB: Have a great day! Hope something good finds you today. (좋은 하루 보내세요! 오늘 당신에게 좋은 일이 찾아오길 바라요.)"
     },
     {
         "situation": "오늘의 마음 · 단단한 믿음",
@@ -249,20 +276,6 @@ VERIFIED_ENGLISH = [
         "dialogue": "A: I brought your favorite bread. (좋아하시는 빵을 사 왔어요.)\nB: Thank you. You made my day. (고마워요. 덕분에 오늘 하루가 행복해요.)"
     },
     {
-        "situation": "일상 표현 · 도움 제안",
-        "eng": "Let me know if you need anything.",
-        "pron": "[렛 미 노우 이프 유 니드 에니씽]",
-        "meaning": "필요한 게 있으면 알려주세요.",
-        "dialogue": "A: Thanks for helping me move the boxes. (상자 옮기는 걸 도와줘서 고마워요.)\nB: Anytime. Let me know if you need anything. (언제든요. 필요한 게 있으면 알려주세요.)"
-    },
-    {
-        "situation": "일상 표현 · 오랜만에 만나기",
-        "eng": "Let\'s catch up soon.",
-        "pron": "[렛츠 캐치 업 순]",
-        "meaning": "조만간 만나서 이야기 나눠요.",
-        "dialogue": "A: It\'s been ages since we last met. (마지막으로 만난 지 오래됐네요.)\nB: I know. Let\'s catch up soon. (그러게요. 조만간 만나서 이야기 나눠요.)"
-    },
-    {
         "situation": "일상 표현 · 고마움",
         "eng": "I really appreciate it.",
         "pron": "[아이 리얼리 어프리시에이트 잇]",
@@ -275,13 +288,6 @@ VERIFIED_ENGLISH = [
         "pron": "[컨그래출레이션즈, 유 디드 잇]",
         "meaning": "축하해요, 해냈네요!",
         "dialogue": "A: I finally finished the course. (드디어 과정을 마쳤어요.)\nB: Congratulations, you did it! (축하해요, 해냈네요!)"
-    },
-    {
-        "situation": "일상 표현 · 괜찮아요",
-        "eng": "No worries at all.",
-        "pron": "[노 워리즈 앳 올]",
-        "meaning": "전혀 걱정하지 마세요.",
-        "dialogue": "A: Sorry I\'m a few minutes late. (몇 분 늦어서 미안해요.)\nB: No worries at all. (전혀 걱정하지 마세요.)"
     },
     {
         "situation": "일상 표현 · 오늘은 제가 살게요",
@@ -303,13 +309,6 @@ VERIFIED_ENGLISH = [
         "pron": "[댓 민즈 어 랏 투 미]",
         "meaning": "그 말이 저에게 큰 힘이 돼요.",
         "dialogue": "A: Your cooking always makes me happy. (당신 음식은 늘 저를 행복하게 해요.)\nB: That means a lot to me. (그 말이 저에게 큰 힘이 돼요.)"
-    },
-    {
-        "situation": "일상 표현 · 동의해요",
-        "eng": "Sounds good to me.",
-        "pron": "[사운즈 굿 투 미]",
-        "meaning": "저는 좋아요.",
-        "dialogue": "A: How about meeting at the park at three? (세 시에 공원에서 만나는 건 어때요?)\nB: Sounds good to me. (저는 좋아요.)"
     },
 ]
 
