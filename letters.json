@@ -1,5 +1,20 @@
 [
   {
+    "id": 20261227,
+    "date": "2026-12-27",
+    "weather": "경주 현재 아침 날씨: 맑음, 기온 -9.6°C",
+    "title": "차 한 잔 앞에서",
+    "body": "따뜻한 차 한 잔을 앞에 두고 오늘 하루를 가만히 그려 보세요. 서두를 일은 잠시 뒤로 미루고, 지금 이 한 모금의 온기부터 챙기면 마음이 한결 부드러워지고 하루가 가벼워져요.",
+    "closing": "오늘도 따뜻한 하루 보내세요.",
+    "quote": "좋은 말 한마디가 하루를 밝힌다.",
+    "quoteAuthor": "— 격언",
+    "situation": "오늘의 마음 · 다정한 인사",
+    "eng": "Hope something good finds you today.",
+    "pron": "[호프 썸씽 굿 파인즈 유 투데이]",
+    "meaning": "오늘 당신에게 좋은 일이 찾아오길 바라요.",
+    "dialogue": "A: Heading out to work now! (이제 일하러 나갑니다!)\nB: Have a great day! Hope something good finds you today. (좋은 하루 보내세요! 오늘 당신에게 좋은 일이 찾아오길 바라요.)"
+  },
+  {
     "id": 20261226,
     "date": "2026-12-26",
     "weather": "경주 현재 아침 날씨: 맑음, 기온 -9.8°C",
