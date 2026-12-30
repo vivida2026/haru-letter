@@ -176,7 +176,7 @@
 /* christmas 2026 */
 body.christmas{background:linear-gradient(180deg,#fde8e8 0%,#e6f4ea 55%,#d9ecd9 100%) !important;}
 body.christmas::before{content:"🎀 🎄 ✨ 🎁 ✨ 🎄 🎀";position:fixed;top:8px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:12px;z-index:5;pointer-events:none;}
-body.christmas::after{content:"🎄";position:fixed;bottom:12px;right:12px;font-size:64px;z-index:5;pointer-events:none;}</style>
+body.christmas::after{content:"🎄";position:fixed;bottom:12px;right:12px;font-size:64px;z-index:5;pointer-events:none;}body.yearend{background:linear-gradient(180deg,#fff3d6 0%,#fde8e8 55%,#e8e4f5 100%) !important;}body.yearend::before{content:"✨ 🔔 🎆 🔔 ✨";position:fixed;top:8px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:12px;z-index:5;pointer-events:none;}body.yearend::after{content:"🔔";position:fixed;bottom:12px;right:12px;font-size:64px;z-index:5;pointer-events:none;}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -502,7 +502,7 @@ var musicOff=false;
 function toggleMusic(){var a=document.getElementById("bgm");var b=document.getElementById("musicBtn");if(a.paused){musicOff=false;a.volume=0.5;a.play();b.textContent="♪ 음악 끄기";}else{musicOff=true;a.pause();b.textContent="♪ 음악 켜기";}}
 document.addEventListener("pointerdown",function(){var a=document.getElementById("bgm");if(a.paused&&!musicOff){a.volume=0.5;a.play().then(function(){document.getElementById("musicBtn").textContent="♪ 음악 끄기";}).catch(function(){});}},{once:false});
 </script>
-<script>(function(){var d=new Date();if(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)){document.body.classList.add("christmas");}})();</script></body>
+<script>(function(){var d=new Date();if(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)){document.body.classList.add("christmas");}if((d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1)){document.body.classList.add("yearend");}})();</script></body>
 </html>
  
  
