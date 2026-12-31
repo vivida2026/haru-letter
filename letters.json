@@ -1,5 +1,20 @@
 [
   {
+    "id": 20270101,
+    "date": "2027-01-01",
+    "weather": "실시간 날씨 정보 없음",
+    "title": "차 한 잔 앞에서",
+    "body": "따뜻한 차 한 잔을 앞에 두고 오늘 하루를 가만히 그려 보세요. 서두를 일은 잠시 뒤로 미루고, 지금 이 한 모금의 온기부터 챙기면 마음이 한결 부드러워지고 하루가 가벼워져요.",
+    "closing": "오늘도 따뜻한 하루 보내세요.",
+    "quote": "백지장도 맞들면 낫다.",
+    "quoteAuthor": "— 한국 속담",
+    "situation": "일상 표현 · 동의해요",
+    "eng": "Sounds good to me.",
+    "pron": "[사운즈 굿 투 미]",
+    "meaning": "저는 좋아요.",
+    "dialogue": "A: How about meeting at the park at three? (세 시에 공원에서 만나는 건 어때요?)\nB: Sounds good to me. (저는 좋아요.)"
+  },
+  {
     "id": 20261231,
     "date": "2026-12-31",
     "weather": "경주 현재 아침 날씨: 맑음, 기온 -1.1°C",
